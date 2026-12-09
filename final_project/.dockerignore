@@ -1,0 +1,33 @@
+# Git & Documentation
+.git/
+.gitignore
+README.md
+docs/
+design/
+
+# Secrets & Environment files
+.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Testing & Coverage
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Operating System & IDE files
+.DS_Store
+.idea/
+.vscode/
