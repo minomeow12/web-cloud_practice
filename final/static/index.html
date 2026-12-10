@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dear diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="top">
+    <div class="logo">dear diary</div>
+    <button class="pill" id="pastBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg> past letters</button>
+  </header>
+
+  <main id="mainView" class="main-center">
+    <div class="wrap" id="wrap">
+      <div class="canvas" id="canvas">
+        <div class="env" id="env" style="top:70px">
+          <div class="card">
+            <div class="face ff" id="ff">
+              <div class="step" data-s="name" id="senderMeta" style="position:absolute;left:18px;top:14px;font-size:17px;display:flex;flex-direction:column;gap:3px;transform-origin:left top">
+                <label style="display:flex;align-items:center;gap:6px">
+                  <span class="meta-label">from:</span>
+                  <input type="text" id="name" placeholder="your name" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:135px;font-size:18px;height:26px">
+                </label>
+                <div class="stationery-date" id="dateDisplay" style="font-size:13px;opacity:0.8;padding-left:2px;letter-spacing:0.3px"></div>
+                <input type="hidden" id="date">
+              </div>
+              <div class="stamp" id="stampi"></div>
+              <div class="step" data-s="seal" id="seals" style="position:absolute;right:12px;top:86px;display:flex;gap:4px;transform-origin:right top"></div>
+              <div style="position:absolute;left:150px;top:128px;right:28px;font-size:18px"><div>to: my big sis</div><div style="border-bottom:1px solid currentColor;opacity:.35;height:24px"></div><div style="border-bottom:1px solid currentColor;opacity:.35;height:24px"></div></div>
+              <div class="step" data-s="color" id="colors" style="position:absolute;left:18px;bottom:16px;display:flex;gap:7px;transform-origin:left bottom"></div>
+              <div class="step" data-s="avatar" id="avs" style="position:absolute;right:14px;bottom:14px;display:flex;gap:6px;transform-origin:right bottom"></div>
+            </div>
+            <div class="face backf">
+              <div class="fbody" id="fbody"></div>
+              <div class="pocket"><div class="pl" id="pl"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:20px">dear big sis,</span><span id="pld" style="font-size:13px;color:#70735F"></span></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+              <div class="fpocket" id="fpocket"></div>
+              <div class="flap" id="flap">
+                <svg class="flapbg" viewBox="0 0 420 180" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="l1" d="M0 0 L210 180 L420 0" fill="none" stroke-width="4" stroke-dasharray="6 6"/>
+                  <path id="l2" d="M10 0 L210 170 L410 0" fill="none" stroke-width="2" stroke-dasharray="3 4"/>
+                </svg>
+                <div class="seal1" id="seal1"></div>
+              </div>
+              <div class="fromb" id="fromb">from: me</div>
+              <div class="tuck" id="tuck"></div>
+            </div>
+          </div>
+        </div>
+
+        <svg class="doo" id="doo" width="480" height="420" viewBox="0 0 480 420" aria-hidden="true">
+          <g class="g" data-s="color" style="color:var(--d1)"><g class="w"><text x="18" y="380" fill="currentColor">1. pick a color!</text></g><path d="M82 360 C78 350 76 342 74 330 M74 330 L68 338 M74 330 L81 337"/></g>
+          <g class="g" data-s="name" style="color:var(--d4)"><g class="w"><text x="24" y="30" fill="currentColor">2. write your name here!</text></g><path d="M62 40 C70 52 74 64 76 78 M76 78 L69 72 M76 78 L82 71"/></g>
+          <g class="g" data-s="seal" style="color:var(--d2)"><g class="w"><text x="300" y="60" fill="currentColor">3. pick a wax seal!</text></g><path d="M390 70 C394 82 396 92 396 100 M396 100 L390 94 M396 100 L402 94"/></g>
+          <g class="g" data-s="avatar" style="color:var(--d3)"><g class="w"><text x="270" y="380" fill="currentColor">4. choose your avatar!</text></g><path d="M390 360 C398 350 402 342 404 330 M404 330 L398 338 M404 330 L410 338"/></g>
+        </svg>
+
+        <div class="cta" id="cta">
+          <button id="start" class="start-btn">
+            <span class="start-btn-icon"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span>open &amp; write to big sis</span>
+          </button>
+        </div>
+
+        <div class="chatL" id="chatL">
+          <div class="ci" id="ci">
+            <div class="chead" id="chead">
+              <div class="av sis" id="headAv"></div>
+              <div class="sis-meta">
+                <div class="sis-name">big sis</div>
+                <div id="chd" class="sis-status">always here for you</div>
+              </div>
+              <button class="endb" id="endBtn">seal today's page</button>
+            </div>
+            <div class="msgs" id="msgs"></div>
+            <div class="comp">
+              <textarea id="ta" placeholder="write to big sis..." rows="1"></textarea>
+              <button class="send" id="sendBtn" aria-label="send"></button>
+            </div>
+            <div class="disc">big sis is an ai companion · confidential &amp; saved only to your browser</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <section class="below">
+      <div class="msg" id="msg"></div>
+      <div class="picker gone" id="picker"></div>
+      <div class="btnrow gone" id="doneRow">
+        <button class="solid" id="viewPast">view in past letters</button>
+        <button class="pill" id="newLetter">write another letter</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="past gone" id="pastView">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2>past letters</h2>
+      <button class="pill" id="backBtn">← back to diary</button>
+    </div>
+    <div class="plist" id="plist"></div>
+    <div id="detailWrap"></div>
+  </section>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
